@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gut Audit: Calculate Your Exit Efficiency Score | DUMPS</title>
+    <meta name="description" content="Are you Ghost Wipe certified or is your plumbing a critical system failure? Take the 4-question Gut Audit to calculate your exit efficiency score and optimize your daily payload.">
+    
+    <!-- Google Fonts: Bebas Neue for Display, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <main class="quiz-container" id="quiz-container">
+        <!-- HEADER -->
+        <header class="quiz-header">
+            <div class="logo-area">
+                <img src="dumps_logo_orange.png" alt="DUMPS Logo" class="stencil-logo-img">
+                <span class="logo-tag">DAILY</span>
+            </div>
+            <div class="system-status">
+                <span class="status-dot green"></span>
+                <span class="status-text monospaced">SYSTEMS: ONLINE</span>
+            </div>
+        </header>
+
+        <!-- SCREEN 1: START SCREEN -->
+        <section id="start-screen" class="screen active">
+            <div class="welcome-box">
+                <div class="hazard-banner">WARNING: UNOPTIMIZED CARGO DETECTED</div>
+                <h1 class="bebas-title">GUT AUDIT</h1>
+                <p class="subtitle-text">Calculate your Exit Efficiency Score. Standardize your exits. Eliminate the Marker.</p>
+                
+                <div class="manifesto-card">
+                    <p class="monospaced">"Everybody dumps. Most people are bad at it. Men track sleep, macros, and PRs. Then they spend 12 minutes wiping like they're getting peanut butter out of shag carpet. We engineer the source."</p>
+                </div>
+
+                <button id="start-quiz-btn" class="btn primary-btn bebas-btn">INITIALIZE AUDIT</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-card">
+                <!-- Progress Header -->
+                <div class="progress-container">
+                    <div class="progress-text monospaced">AUDIT PROGRESS: <span id="current-question-num">1</span>/4</div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Question Area -->
+                <div class="question-wrapper">
+                    <div class="question-header monospaced" id="question-category">CATEGORY: EXIT EFFICIENCY</div>
+                    <h2 class="question-text" id="question-text">How many wipes does it take to get a clean exit?</h2>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options generated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: RESULTS SCREEN -->
+        <section id="results-screen" class="screen">
+            <div class="results-layout">
+                <div class="results-main">
+                    <div class="hazard-badge" id="tier-badge">CRITICAL SYSTEM FAILURE</div>
+                    <h2 class="bebas-title results-heading">YOUR EXIT EFFICIENCY</h2>
+                    
+                    <!-- Gauge / Speedometer Area -->
+                    <div class="gauge-wrapper">
+                        <div class="gauge">
+                            <svg class="gauge-arc" viewBox="0 0 100 50">
+                                <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round"/>
+                                <path class="gauge-fill" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="var(--orange)" stroke-width="8" stroke-linecap="round"/>
+                            </svg>
+                            <div class="gauge-needle-wrapper" id="gauge-needle">
+                                <div class="gauge-needle"></div>
+                            </div>
+                            <div class="gauge-score-display">
+                                <span class="score-num" id="score-num">35</span>
+                                <span class="score-max monospaced">/100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Feedback -->
+                    <div class="feedback-container">
+                        <h3 class="tier-title monospaced" id="tier-title">STATUS: CRITICAL</h3>
+                        <p class="feedback-text" id="feedback-text">You are a menace to society and a financial hazard to toilet paper brands. Your plumbing is a swamp. We need to fix the source.</p>
+                    </div>
+
+                    <!-- Lead Capture Card -->
+                    <div class="lead-card" id="lead-card">
+                        <h4 class="card-heading bebas-sub">UNLOCK CONCRETE REMEDY</h4>
+                        <p class="card-desc">Enter your email to receive your diagnostic breakdown, clean-exit protocol sheet, and a discount code to fix your exits.</p>
+                        
+                        <form id="email-capture-form" class="lead-form">
+                            <div class="input-group">
+                                <input type="email" id="user-email" placeholder="ENTER COMM-LINK (EMAIL)" required class="monospaced-input">
+                                <button type="submit" id="submit-email-btn" class="btn secondary-btn bebas-btn">GET DISCOUNT CODE</button>
+                            </div>
+                            <div class="form-error" id="form-error"></div>
+                        </form>
+                    </div>
+
+                    <!-- Coupon Code Card (Hidden Initially) -->
+                    <div class="coupon-card hidden" id="coupon-card">
+                        <div class="coupon-title monospaced">DISCOUNT UNLOCKED</div>
+                        <div class="coupon-code" id="coupon-code">FIXMYEXIT</div>
+                        <p class="coupon-instructions monospaced">Enter this code at checkout to claim your remedy.</p>
+                        <a href="https://dumps.com" id="direct-buy-link" class="btn primary-btn bebas-btn action-buy-btn">REDEEM NOW</a>
+                    </div>
+                </div>
+
+                <!-- Product Recommendation Sidebar -->
+                <aside class="recommendation-sidebar">
+                    <div class="sidebar-header monospaced">ENGINEERING RECOMMENDATION</div>
+                    <div class="rec-card">
+                        <div class="rec-product-image-container">
+                            <img src="dumps_packaging_with_logo.png" alt="DUMPS Daily Supplement Jar" class="rec-image">
+                        </div>
+                        <h3 class="rec-title bebas-sub">DUMPS DAILY - YELLOW ALERT</h3>
+                        <div class="rec-flavor monospaced">Flavor: Lemon Lime</div>
+                        <ul class="rec-features monospaced">
+                            <li>+ 7.5g Pure Psyllium Husk</li>
+                            <li>+ 5g Soluble Fiber</li>
+                            <li>+ Citric Acid & Stevia</li>
+                            <li>+ Zero Sugar / Keto Friendly</li>
+                        </ul>
+                        <div class="rec-claim">"The morning alarm you actually want."</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="quiz-footer monospaced">
+        <p>DUMPS INDUSTRIAL GUT PRODUCTS &copy; 2026. ALL RIGHTS RESERVED.</p>
+        <p>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+    </footer>
+
+    <!-- Script Import -->
+    <script src="app.js"></script>
+</body>
+</html>
