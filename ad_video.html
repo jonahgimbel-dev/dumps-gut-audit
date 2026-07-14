@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080"/>
+<title>DUMPS — Video Ad</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:#121212;}
+
+  canvas{display:none;}
+
+  #stage{
+    position:relative;width:1080px;height:1080px;
+    background:#121212;overflow:hidden;
+    font-family:'Bebas Neue',sans-serif;
+  }
+
+  /* ── GRID ── */
+  #grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;z-index:0;
+  }
+
+  /* ── HAZARD STRIPE ── */
+  #hazard{
+    position:absolute;top:0;left:0;width:100%;height:70px;
+    background:repeating-linear-gradient(-45deg,#E85D04,#E85D04 14px,#121212 14px,#121212 28px);
+    z-index:1;opacity:0;
+  }
+  #hazard-line{position:absolute;top:70px;left:0;width:100%;height:4px;background:#E85D04;z-index:1;opacity:0;}
+  #warn-text{
+    position:absolute;top:18px;left:0;width:100%;text-align:center;
+    font-family:'Share Tech Mono',monospace;font-size:20px;letter-spacing:.12em;
+    color:#fff;text-transform:uppercase;z-index:2;opacity:0;
+    text-shadow:1px 1px 4px #000;
+  }
+
+  /* ── LOGO ── */
+  #logo-wrap{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%) scale(0.6);
+    opacity:0;z-index:10;transition:none;
+  }
+  #logo-wrap img{width:600px;display:block;}
+
+  /* ── SCAN LINE ── */
+  #scanline{
+    position:absolute;left:0;width:100%;height:3px;
+    background:linear-gradient(to right,transparent,#E85D04,transparent);
+    opacity:0;z-index:20;top:50%;
+  }
+
+  /* ── TAGLINE ── */
+  #tagline{
+    position:absolute;bottom:210px;width:100%;text-align:center;
+    font-size:80px;letter-spacing:4px;color:#fff;
+    opacity:0;z-index:10;
+  }
+  #sub{
+    position:absolute;bottom:160px;width:100%;text-align:center;
+    font-family:'Share Tech Mono',monospace;font-size:24px;letter-spacing:.2em;
+    color:#AAAAAA;opacity:0;z-index:10;text-transform:uppercase;
+  }
+
+  /* ── TIER CHIPS ── */
+  #chips{
+    position:absolute;bottom:80px;width:100%;
+    display:flex;justify-content:center;gap:18px;
+    opacity:0;z-index:10;
+  }
+  .chip{
+    font-family:'Share Tech Mono',monospace;font-size:18px;letter-spacing:.1em;
+    padding:8px 18px;border:2px solid;text-transform:uppercase;
+  }
+  .chip-red{border-color:#d00000;color:#d00000;}
+  .chip-grey{border-color:#6B6B6B;color:#6B6B6B;}
+  .chip-green{border-color:#38b000;color:#38b000;}
+
+  /* ── CTA BAR ── */
+  #cta-bar{
+    position:absolute;bottom:0;left:0;width:100%;height:110px;
+    background:#E85D04;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;
+    z-index:15;opacity:0;transform:translateY(110px);
+  }
+  #cta-main{font-size:52px;letter-spacing:3px;color:#fff;}
+  #cta-sub{font-family:'Share Tech Mono',monospace;font-size:18px;letter-spacing:.15em;color:rgba(255,255,255,.75);text-transform:uppercase;}
+
+  /* ── FLASH OVERLAY ── */
+  #flash{position:absolute;inset:0;background:#E85D04;opacity:0;z-index:50;pointer-events:none;}
+
+  /* ── SCORE COUNTER (brief moment) ── */
+  #score-block{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;opacity:0;z-index:30;
+  }
+  #score-num{font-size:220px;color:#E85D04;line-height:1;}
+  #score-label{font-family:'Share Tech Mono',monospace;font-size:22px;letter-spacing:.15em;color:#AAAAAA;text-transform:uppercase;margin-top:-20px;}
+
+  /* ── STATUS READOUT ── */
+  #status-readout{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-family:'Share Tech Mono',monospace;font-size:26px;letter-spacing:.08em;
+    color:#E85D04;text-align:center;opacity:0;z-index:30;line-height:1.8;
+    white-space:pre;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <div id="hazard"></div>
+  <div id="hazard-line"></div>
+  <div id="warn-text">⚠ &nbsp; UNOPTIMIZED CARGO DETECTED &nbsp; ⚠</div>
+
+  <div id="logo-wrap">
+    <img src="dumps_logo_orange.png" alt="DUMPS"/>
+  </div>
+
+  <div id="scanline"></div>
+
+  <div id="status-readout"></div>
+
+  <div id="score-block">
+    <div id="score-num">0</div>
+    <div id="score-label">EXIT EFFICIENCY SCORE</div>
+  </div>
+
+  <div id="tagline">GUT AUDIT</div>
+  <div id="sub">CALCULATE YOUR EXIT EFFICIENCY SCORE</div>
+
+  <div id="chips">
+    <div class="chip chip-red">0–39 &nbsp; CRITICAL</div>
+    <div class="chip chip-grey">40–79 &nbsp; UNOPTIMIZED</div>
+    <div class="chip chip-green">80–100 &nbsp; GHOST WIPE</div>
+  </div>
+
+  <div id="cta-bar">
+    <div id="cta-main">TAKE THE GUT AUDIT →</div>
+    <div id="cta-sub">4 QUESTIONS &nbsp;|&nbsp; 60 SECONDS &nbsp;|&nbsp; DUMPS.COM</div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+
+<script>
+// ── tiny animation engine ──
+function t(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function tween(el, props, dur, easing='ease'){
+  return new Promise(r=>{
+    const style = el.style;
+    style.transition = Object.keys(props).map(k=>`${k} ${dur}ms ${easing}`).join(',');
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        Object.entries(props).forEach(([k,v])=>style[k]=v);
+        setTimeout(r, dur);
+      });
+    });
+  });
+}
+
+function set(el, props){ Object.entries(props).forEach(([k,v])=>el.style[k]=v); }
+
+async function flash(col='#E85D04', dur=80){
+  const f=document.getElementById('flash');
+  set(f,{background:col,opacity:'1',transition:'none'});
+  await t(dur);
+  set(f,{opacity:'0',transition:`opacity 200ms ease`});
+  await t(200);
+}
+
+async function typeText(el, lines, delay=40){
+  el.textContent='';
+  for(const line of lines){
+    for(const ch of line){ el.textContent+=ch; await t(delay); }
+    el.textContent+='\n';
+    await t(100);
+  }
+}
+
+async function countUp(el, target, dur=900){
+  const start=Date.now();
+  return new Promise(r=>{
+    function step(){
+      const p=Math.min((Date.now()-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target);
+      if(p<1) requestAnimationFrame(step); else { el.textContent=target; r(); }
+    }
+    step();
+  });
+}
+
+// ── MAIN SEQUENCE ──
+async function run(){
+  const hazard   = document.getElementById('hazard');
+  const hazLine  = document.getElementById('hazard-line');
+  const warnTxt  = document.getElementById('warn-text');
+  const logoWrap = document.getElementById('logo-wrap');
+  const scanline = document.getElementById('scanline');
+  const tagline  = document.getElementById('tagline');
+  const sub      = document.getElementById('sub');
+  const chips    = document.getElementById('chips');
+  const ctaBar   = document.getElementById('cta-bar');
+  const readout  = document.getElementById('status-readout');
+  const scoreBl  = document.getElementById('score-block');
+  const scoreNum = document.getElementById('score-num');
+
+  // ── 0.0s: Black. Then hazard stripe slams in ──
+  await t(400);
+  await flash('#E85D04', 60);
+  set(hazard, {opacity:'1', transition:'none'});
+  set(hazLine,{opacity:'1', transition:'none'});
+  set(warnTxt,{opacity:'1', transition:'none'});
+  await t(400);
+
+  // ── 0.8s: Logo scales in ──
+  set(logoWrap, {opacity:'1', transition:'none'});
+  await tween(logoWrap, {transform:'translate(-50%,-50%) scale(1)'}, 500, 'cubic-bezier(0.16,1,0.3,1)');
+  await t(600);
+
+  // ── 1.9s: Scan line sweeps logo ──
+  set(scanline,{opacity:'1',top:'70px',transition:'none'});
+  await tween(scanline,{top:'calc(100% - 4px)'},700,'linear');
+  set(scanline,{opacity:'0'});
+  await t(200);
+
+  // ── 2.8s: Flash + status readout ──
+  await flash('#E85D04',60);
+  set(logoWrap,{opacity:'0',transition:'opacity 200ms'});
+  set(readout,{opacity:'1',transition:'none'});
+  await typeText(readout,[
+    '> SCANNING EXIT EFFICIENCY...',
+    '> THRONE TIME: 12 MIN    [FAIL]',
+    '> WIPES TO EXIT: 7+      [FAIL]',
+    '> FIBER INTAKE: ZERO     [FAIL]',
+    '> STATUS: ⚠ CRITICAL FAILURE',
+  ], 28);
+  await t(600);
+
+  // ── 4.2s: Flash + score counter ──
+  await flash('#E85D04',60);
+  set(readout,{opacity:'0',transition:'none'});
+  set(scoreBl,{opacity:'1'});
+  await countUp(scoreNum, 82, 1100);
+  await t(500);
+
+  // ── 5.8s: Flash + logo returns big ──
+  await flash('#121212',80);
+  set(scoreBl,{opacity:'0'});
+  set(logoWrap,{
+    opacity:'1',
+    transform:'translate(-50%,-50%) scale(1.15)',
+    transition:'none'
+  });
+  await t(100);
+  await tween(logoWrap,{transform:'translate(-50%,-56%) scale(1)'},400,'cubic-bezier(0.16,1,0.3,1)');
+  await t(300);
+
+  // ── 6.6s: Tagline + sub fade in ──
+  await tween(tagline,{opacity:'1'},300,'ease');
+  await t(100);
+  await tween(sub,{opacity:'1'},300,'ease');
+  await t(200);
+  await tween(chips,{opacity:'1'},400,'ease');
+  await t(400);
+
+  // ── 7.5s: CTA bar slides up ──
+  set(ctaBar,{opacity:'1'});
+  await tween(ctaBar,{transform:'translateY(0)'},500,'cubic-bezier(0.16,1,0.3,1)');
+  await t(800);
+
+  // ── 8.8s: Final flash + hold ──
+  await flash('#E85D04',100);
+  await t(2000);
+
+  // ── Loop ──
+  // Reset
+  [hazard,hazLine,warnTxt,logoWrap,tagline,sub,chips,scoreBl,readout].forEach(el=>{
+    set(el,{opacity:'0',transition:'none'});
+  });
+  set(logoWrap,{transform:'translate(-50%,-50%) scale(0.6)'});
+  set(ctaBar,{transform:'translateY(110px)',opacity:'0'});
+  set(scanline,{opacity:'0',top:'50%'});
+  scoreNum.textContent='0';
+  readout.textContent='';
+  await t(600);
+  run();
+}
+
+// Wait for logo to load
+document.getElementById('logo-wrap').querySelector('img').onload = run;
+// Also start immediately in case already cached
+if(document.getElementById('logo-wrap').querySelector('img').complete) run();
+</script>
+</body>
+</html>
